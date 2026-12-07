@@ -1,0 +1,77 @@
+---
+/* Nieve navideña: decoración de temporada, autocontenida.
+   - Se muestra sola del 1 de diciembre al 6 de enero; el resto del año no pinta nada.
+   - Va detrás del contenido y no recibe clics: no tapa texto ni cambia el diseño.
+   - Con «reducir movimiento» activado no aparece.
+   Para quitarla: borrar este archivo y sus dos líneas en layouts/Base.astro. */
+---
+
+<div class="nieve" aria-hidden="true" hidden></div>
+
+<script is:inline>
+  {
+    const hoy = new Date();
+    const mes = hoy.getMonth();
+    if (mes === 11 || (mes === 0 && hoy.getDate() <= 6)) {
+      document.querySelector('.nieve').hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .nieve {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    --copo: light-dark(rgb(37 99 235 / 0.3), rgb(255 255 255 / 0.65));
+  }
+
+  /* Cada capa es un mosaico de copos que baja exactamente un mosaico y repite:
+     solo se anima `transform`, así que no hay repintado. */
+  .nieve::before,
+  .nieve::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--tile) * -1) 0 0;
+    background-size: var(--tile) var(--tile);
+    animation: nevar var(--dur) linear infinite;
+  }
+
+  /* Capa cercana: copos más grandes y rápidos */
+  .nieve::before {
+    --tile: 320px;
+    --dur: 14s;
+    background-image:
+      radial-gradient(circle at 40px 60px, var(--copo) 2px, transparent 3px),
+      radial-gradient(circle at 150px 20px, var(--copo) 2.5px, transparent 3.5px),
+      radial-gradient(circle at 260px 110px, var(--copo) 2px, transparent 3px),
+      radial-gradient(circle at 90px 200px, var(--copo) 2.5px, transparent 3.5px),
+      radial-gradient(circle at 210px 270px, var(--copo) 2px, transparent 3px);
+  }
+
+  /* Capa lejana: copos pequeños, tenues y lentos */
+  .nieve::after {
+    --tile: 220px;
+    --dur: 26s;
+    opacity: 0.6;
+    background-image:
+      radial-gradient(circle at 30px 150px, var(--copo) 1px, transparent 2px),
+      radial-gradient(circle at 110px 40px, var(--copo) 1.5px, transparent 2.5px),
+      radial-gradient(circle at 180px 190px, var(--copo) 1px, transparent 2px),
+      radial-gradient(circle at 70px 90px, var(--copo) 1px, transparent 2px);
+  }
+
+  @keyframes nevar {
+    to {
+      transform: translateY(var(--tile));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nieve {
+      display: none;
+    }
+  }
+</style>

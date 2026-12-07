@@ -65,7 +65,7 @@
   --link: light-dark(#1d4ed8, var(--sky)); /* 6.7:1 · 5.7:1 sobre surface */
   --focus: light-dark(var(--blue), var(--sky));
   --solid-shadow: light-dark(var(--navy), var(--white)); /* sombra desplazada de botones y tarjetas */
-  --dot: light-dark(rgb(11 31 58 / 0.09), rgb(255 255 255 / 0.07));
+  --grid-line: light-dark(rgb(11 31 58 / 0.07), rgb(255 255 255 / 0.06)); /* cuadrícula de fondo */
   --bar-border: light-dark(transparent, #1f3a62);
 }
 
@@ -155,11 +155,25 @@ body {
   font-size: var(--text-body);
   line-height: 1.65;
   overflow-x: clip;
-  /* Retícula de puntos: fondo técnico discreto, sin degradados de luz. */
-  background-color: var(--canvas);
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-attachment: fixed;
+}
+
+/* Cuadrícula de fondo: líneas finas hechas con dos degradados de corte duro,
+   en una capa fija detrás del contenido (el color de fondo lo pone <html>).
+   La máscara la desvanece hacia abajo y los lados para no competir con el texto;
+   sin soporte de máscara, la cuadrícula se ve completa. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --grid-size: 40px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 0),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 0);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 0%, black 35%, transparent 100%);
 }
 
 h1,

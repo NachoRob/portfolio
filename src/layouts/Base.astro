@@ -9,6 +9,7 @@ import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-la
 
 import Navbar from '@/components/Navbar.astro';
 import Footer from '@/components/Footer.astro';
+import Navidad from '@/components/Navidad.astro';
 import { site, socials } from '@/data/site';
 import { href } from '@/lib/url';
 import { getImage } from 'astro:assets';
@@ -133,6 +134,7 @@ const graph = {
       <slot />
     </main>
     <Footer />
+    <Navidad />
   </body>
 </html>
 
