@@ -3,7 +3,7 @@ title: Detección de fake news con LSTM y Word2Vec
 summary: Red recurrente (BiLSTM + LSTM apiladas) sobre embeddings Word2Vec preentrenados que clasifica noticias reales y falsas con 88.6% de accuracy y AUC 0.94 en test.
 category: data
 year: 2026
-featured: true
+featured: false
 order: 4
 stack: [Python, TensorFlow / Keras, Word2Vec (Google News 300d), gensim, scikit-learn, XGBoost, pandas]
 flow:

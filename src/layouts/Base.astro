@@ -1,10 +1,8 @@
 ---
-import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/montserrat/wght.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '@/styles/global.css';
 
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import montserratLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 
 import Navbar from '@/components/Navbar.astro';
@@ -39,7 +37,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const homeUrl = new URL(href(), Astro.site).href;
 
 // PENDIENTE: imagen OG dedicada 1200×630. Mientras tanto se usa la fotografía.
-const ogImage = await getImage({ src: nacho, width: 800, format: 'jpeg', background: '#0b1f3a' });
+const ogImage = await getImage({ src: nacho, width: 800, format: 'jpeg', background: '#101d3a' });
 const ogImageUrl = new URL(ogImage.src, Astro.site).href;
 
 const person = {
@@ -53,7 +51,10 @@ const person = {
   worksFor: { '@type': 'Organization', name: 'D2B Inteligencia Digital', url: 'https://d2b.cl/' },
   address: { '@type': 'PostalAddress', addressCountry: 'CL' },
   knowsAbout: [
+    'Cloud Engineering',
     'AI Engineering',
+    'Google ADK',
+    'Cloud Run',
     'Agentes de IA',
     'Retrieval-Augmented Generation',
     'Google Cloud Platform',
@@ -104,13 +105,12 @@ const graph = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="theme-color" content="#101d3a" />
     <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={href('sitemap-index.xml')} />
     <link rel="alternate" type="application/rss+xml" title={`Blog de ${site.brand}`} href={href('rss.xml')} />
 
     <link rel="preload" href={montserratLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.brand} />
