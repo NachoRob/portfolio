@@ -10,12 +10,12 @@ export const site = {
   name: 'Ignacio Robles',
   shortName: 'Nacho',
   philosophy: ['Construir', 'Entender', 'Compartir'] as const,
-  // PENDIENTE DE VALIDAR: basado en la firma de tus READMEs
-  // ("Cloud Engineer | Full-Stack Developer | AI Solutions Builder").
-  roles: ['AI Engineer', 'Full-Stack Developer', 'Cloud Engineer'] as const,
-  title: 'NachoDev — Ignacio Robles · AI Engineer, Full-Stack y Cloud',
+  // Firma oficial de marca (2026-12-12): "Ignacio Robles · Cloud & AI Engineer".
+  // El perfil full-stack queda implícito en los proyectos, no en el titular.
+  roles: ['Cloud & AI Engineer'] as const,
+  title: 'Ignacio Robles · Cloud & AI Engineer · NachoDev',
   description:
-    'Portafolio de Ignacio Robles (NachoDev): agentes de IA, sistemas RAG, data engineering en Google Cloud y desarrollo full-stack. Proyectos documentados con su arquitectura y decisiones técnicas.',
+    'Portafolio de Ignacio Robles (NachoDev), Cloud & AI Engineer: arquitectura en Google Cloud, agentes de IA y backends en producción. Proyectos documentados con su arquitectura y decisiones técnicas.',
   locale: 'es_CL',
   lang: 'es',
   location: 'Chile',
