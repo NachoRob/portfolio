@@ -4,7 +4,7 @@ summary: Librería Python open source que unifica la extracción de datos de 14 
 category: data
 year: 2025
 featured: true
-order: 2
+order: 3
 stack: [Python 3.11+, BigQuery, GA4 Data API, Meta Graph API, Google Sheets, Prophet, pytest, GitHub Actions]
 flow:
   - label: APIs de origen

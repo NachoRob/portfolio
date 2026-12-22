@@ -14,7 +14,7 @@ const projectsByTopic: Record<Topic, string[]> = {
   'ai-engineering': ['seo-programatico', 'd2b-dataframework'],
   aeo: ['seo-programatico', 'd2b-dataframework'],
   'google-cloud': ['d2b-dataframework', 'seo-programatico'],
-  backend: ['d2b-dataframework', 'colitas'],
+  backend: ['ashtanga-yoga-costa', 'd2b-dataframework'],
 };
 
 export async function projectsForTopic(topic: Topic) {
