@@ -1,0 +1,71 @@
+---
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { faq } from '@/data/faq';
+---
+
+<section id="preguntas" aria-labelledby="preguntas-title" class="page block">
+  <SectionHeading id="preguntas-title" title="Preguntas frecuentes" />
+  <div class="list">
+    {
+      faq.map((item) => (
+        <details>
+          <summary>
+            <span class="marker">
+              <Icon name="chevron-down" size={20} />
+            </span>
+            {item.question}
+          </summary>
+          <p>{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .block {
+    margin-top: var(--section-gap);
+  }
+  .list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  details {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    background: var(--elevated);
+  }
+  .marker {
+    flex: none;
+    color: var(--link);
+    rotate: -90deg;
+  }
+  details[open] .marker {
+    rotate: 0deg;
+  }
+  p {
+    padding: 0.25rem 1rem 1.125rem 3rem;
+    color: var(--fg-secondary);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marker {
+      transition: rotate 0.2s;
+    }
+  }
+</style>

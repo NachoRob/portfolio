@@ -5,27 +5,27 @@ import SectionHeading from '@/components/ui/SectionHeading.astro';
 const areas: { icon: IconName; title: string; text: string; tools: string[] }[] = [
   {
     icon: 'bot',
-    title: 'Agentes de IA',
-    text: 'Agentes que usan herramientas, validan su propio trabajo y piden aprobación humana cuando corresponde. Sistemas RAG sobre datos corporativos y evaluación automática.',
+    title: 'Agentes de IA que hacen trabajo real',
+    text: 'Para tareas repetitivas que hoy le quitan horas a tu equipo. El agente consulta tus datos, usa tus herramientas, revisa su resultado y pide aprobación humana cuando corresponde.',
     tools: ['Google ADK', 'Gemini API', 'MCP', 'LangChain', 'RAG'],
   },
   {
     icon: 'cloud',
-    title: 'Google Cloud y datos',
-    text: 'APIs y pipelines serverless: servicios en Cloud Run, datos en BigQuery y automatización con Workflows y Cloud Scheduler. Certificado como Associate Cloud Engineer y Cloud Digital Leader.',
+    title: 'Datos y procesos automáticos en Google Cloud',
+    text: 'Para información repartida en muchas plataformas. La reúno en un solo lugar y dejo las cargas funcionando solas. Tengo las certificaciones Associate Cloud Engineer y Cloud Digital Leader.',
     tools: ['Cloud Run', 'BigQuery', 'Vertex AI', 'Workflows', 'Python', 'SQL'],
   },
   {
     icon: 'code-xml',
-    title: 'Backend y full-stack',
-    text: 'APIs REST con autenticación, bases de datos relacionales con migraciones y clientes en React, separados por capas.',
-    tools: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
+    title: 'Aplicaciones y sitios web completos',
+    text: 'Para llevar una idea a producción de punta a punta: diseño, interfaz, base de datos, panel para editar el contenido y publicación.',
+    tools: ['TypeScript', 'React', 'Node.js', 'Astro', 'PostgreSQL'],
   },
 ];
 ---
 
 <section id="especialidades" aria-labelledby="especialidades-title" class="page block">
-  <SectionHeading id="especialidades-title" title="Qué hago" />
+  <SectionHeading id="especialidades-title" title="Qué hago" lead="Parto del problema, no de la tecnología. Esto es lo que puedo construir contigo." />
   <ul class="list">
     {
       areas.map((a) => (
