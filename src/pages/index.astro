@@ -3,14 +3,34 @@ import Base from '@/layouts/Base.astro';
 import Hero from '@/components/sections/Hero.astro';
 import Specialties from '@/components/sections/Specialties.astro';
 import Projects from '@/components/sections/Projects.astro';
+import Content from '@/components/sections/Content.astro';
 import Articles from '@/components/sections/Articles.astro';
+import Faq from '@/components/sections/Faq.astro';
 import Contact from '@/components/sections/Contact.astro';
+import { faq } from '@/data/faq';
+import { href } from '@/lib/url';
+
+const homeUrl = new URL(href(), Astro.site).href;
+const jsonLd = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${homeUrl}#preguntas`,
+    inLanguage: 'es',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <Hero />
   <Specialties />
   <Projects />
+  <Content />
   <Articles />
+  <Faq />
   <Contact />
 </Base>

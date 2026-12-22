@@ -6,6 +6,7 @@ import nacho from '@/assets/nacho.png';
 import { site, socials, current } from '@/data/site';
 
 const github = socials.find((s) => s.icon === 'github')!;
+const instagram = socials.find((s) => s.icon === 'instagram')!;
 ---
 
 <section aria-labelledby="hero-title" class="page hero">
@@ -21,7 +22,7 @@ const github = socials.find((s) => s.icon === 'github')!;
       />
     </div>
     <div>
-      <h1 id="hero-title">Hola, soy Nacho</h1>
+      <p class="hello">Hola, soy Nacho</p>
       <p class="handle">
         {site.name} · <a href={github.href} target="_blank" rel="noopener noreferrer">{github.handle}<span
             class="sr-only"> en GitHub (se abre en una pestaña nueva)</span
@@ -46,10 +47,13 @@ const github = socials.find((s) => s.icon === 'github')!;
   </div>
 
   <p class="roles mono">{site.roles.join(' · ')}</p>
+  <h1 id="hero-title">Construyo agentes de IA y sistemas en Google Cloud. Y te enseño a hacerlo.</h1>
 
   <p class="bio">
-    Diseño arquitecturas en Google Cloud, backends y agentes de IA conectados a datos y herramientas reales en
-    producción. Parto del problema de negocio, no de la tecnología.
+    Ayudo a equipos a automatizar trabajo repetitivo con IA conectada a sus datos y herramientas. Lo que aprendo
+    construyendo lo explico en simple en <a href={instagram.href} target="_blank" rel="noopener noreferrer">{instagram.handle}<span
+        class="sr-only"> en Instagram (se abre en una pestaña nueva)</span
+      ></a>.
   </p>
 
   <p class="now">
@@ -62,20 +66,19 @@ const github = socials.find((s) => s.icon === 'github')!;
   </p>
 
   <div class="ctas">
-    <Button href="#proyectos">
-      Ver proyectos
+    <Button href="#contacto">
+      Trabajemos juntos
       <Icon name="arrow-right" size={18} />
     </Button>
+    <Button href="#comparto" variant="secondary">
+      <Icon name="play" size={18} />
+      Aprende conmigo
+    </Button>
     {
-      site.cvUrl ? (
+      site.cvUrl && (
         <Button href={site.cvUrl} variant="secondary">
           <Icon name="file-text" size={18} />
           Descargar CV
-        </Button>
-      ) : (
-        <Button href={github.href} variant="secondary" external>
-          <Icon name="github" size={18} />
-          GitHub
         </Button>
       )
     }
@@ -107,7 +110,14 @@ const github = socials.find((s) => s.icon === 'github')!;
     object-fit: cover;
     object-position: 50% 8%;
   }
+  .hello {
+    font-size: var(--text-h2);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
   h1 {
+    margin-top: 0.5rem;
     font-size: var(--text-h1);
     font-weight: 800;
   }
@@ -147,9 +157,18 @@ const github = socials.find((s) => s.icon === 'github')!;
     color: var(--link);
   }
   .bio {
-    margin-top: 0.75rem;
+    margin-top: 1rem;
     font-size: var(--text-lead);
     color: var(--fg-secondary);
+  }
+  .bio a {
+    font-weight: 600;
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bio a:hover {
+    color: var(--fg);
   }
   .now {
     display: flex;

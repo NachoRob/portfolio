@@ -7,7 +7,7 @@ const text: Record<string, string> = {
   mail: 'La forma más directa de hablar conmigo',
   linkedin: 'Trayectoria profesional',
   github: 'Código de todos los proyectos',
-  instagram: 'Contenido que creo y comparto',
+  instagram: 'Videos cortos sobre IA y Google Cloud',
 };
 const order = ['mail', 'linkedin', 'github', 'instagram'];
 const links = socials.toSorted((a, b) => order.indexOf(a.icon) - order.indexOf(b.icon));
@@ -17,7 +17,7 @@ const links = socials.toSorted((a, b) => order.indexOf(a.icon) - order.indexOf(b
   <SectionHeading
     id="contacto-title"
     title="Contacto"
-    lead="¿Tienes un proyecto o quieres conversar sobre IA, datos o arquitectura? Escríbeme."
+    lead="¿Tienes un proyecto, una colaboración o una charla en mente? Escríbeme y cuéntame qué necesitas y para cuándo."
   />
   <ul class="list">
     {

@@ -15,7 +15,7 @@ export const site = {
   roles: ['Cloud & AI Engineer'] as const,
   title: 'Ignacio Robles · Cloud & AI Engineer · NachoDev',
   description:
-    'Portafolio de Ignacio Robles (NachoDev), Cloud & AI Engineer: arquitectura en Google Cloud, agentes de IA y backends en producción. Proyectos documentados con su arquitectura y decisiones técnicas.',
+    'Soy Ignacio Robles (NachoDev), Cloud & AI Engineer en Chile. Construyo agentes de IA y sistemas en Google Cloud, y explico cómo hacerlo en @nachodev.tech.',
   locale: 'es_CL',
   lang: 'es',
   location: 'Chile',
@@ -51,6 +51,7 @@ export const socials: SocialLink[] = [
 export const nav = [
   { label: 'Qué hago', href: '#especialidades' },
   { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Contenido', href: '#comparto' },
   { label: 'Artículos', href: '#articulos' },
   { label: 'Contacto', href: '#contacto' },
 ] as const;
