@@ -10,8 +10,8 @@ import type { articleTopics } from './taxonomy';
 type Topic = keyof typeof articleTopics;
 
 const projectsByTopic: Record<Topic, string[]> = {
-  agentes: ['seo-programatico', 'gemini-agent-cli'],
-  'ai-engineering': ['seo-programatico', 'gemini-agent-cli'],
+  agentes: ['seo-programatico'],
+  'ai-engineering': ['seo-programatico', 'd2b-dataframework'],
   aeo: ['seo-programatico', 'd2b-dataframework'],
   'google-cloud': ['d2b-dataframework', 'seo-programatico'],
   backend: ['d2b-dataframework', 'colitas'],
