@@ -9,6 +9,8 @@ import FlowDiagram from '@/components/ui/FlowDiagram.astro';
 import { categories } from '@/lib/taxonomy';
 import { href } from '@/lib/url';
 import { site } from '@/data/site';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import { articlesForProject } from '@/lib/related';
 
 export const getStaticPaths = (async () => {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -27,6 +29,15 @@ const { project, next } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const cat = categories[data.category];
+const articles = await articlesForProject(project.id);
+const related = [
+  ...articles.map((a) => ({ title: a.title, text: a.description, href: a.href })),
+  {
+    title: '¿Necesitas algo parecido?',
+    text: 'Cuéntame qué problema quieres resolver.',
+    href: `${href()}#contacto`,
+  },
+];
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const homeUrl = new URL(href(), Astro.site).href;
 
@@ -54,7 +65,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={`${data.title} · Caso de estudio · ${site.brand}`} description={data.summary} ogType="article" jsonLd={jsonLd}>
+<Base title={`${data.title} · ${site.brand}`} description={data.summary} ogType="article" jsonLd={jsonLd}>
   <article class="page">
     <nav aria-label="Ruta" class="crumbs mono">
       <ol>
@@ -139,6 +150,8 @@ const jsonLd = [
     <div class="prose">
       <Content />
     </div>
+
+    <RelatedLinks id="relacionados-title" title="Sigue por aquí" links={related} />
 
     <nav aria-label="Siguiente proyecto" class="next">
       <a href={href(`proyectos/${next.id}/`)} class="row-link">

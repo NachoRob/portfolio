@@ -13,7 +13,7 @@ export const site = {
   // Firma oficial de marca (2026-12-12): "Ignacio Robles · Cloud & AI Engineer".
   // El perfil full-stack queda implícito en los proyectos, no en el titular.
   roles: ['Cloud & AI Engineer'] as const,
-  title: 'Ignacio Robles · Cloud & AI Engineer · NachoDev',
+  title: 'Ignacio Robles · Cloud & AI Engineer · Agentes de IA en Chile',
   description:
     'Soy Ignacio Robles (NachoDev), Cloud & AI Engineer en Chile. Construyo agentes de IA y sistemas en Google Cloud, y explico cómo hacerlo en @nachodev.tech.',
   locale: 'es_CL',

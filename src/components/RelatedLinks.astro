@@ -1,0 +1,51 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  links: { title: string; text?: string; href: string }[];
+}
+
+const { id, title, links } = Astro.props;
+---
+
+{
+  links.length > 0 && (
+    <section aria-labelledby={id} lang="es">
+      <h2 {id}>{title}</h2>
+      <ul>
+        {links.map((l) => (
+          <li>
+            <a href={l.href} class="row-link">
+              <span class="grow">
+                <span class="row-title">{l.title}</span>
+                {l.text && <span class="row-text">{l.text}</span>}
+              </span>
+              <Icon name="arrow-right" size={20} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  section {
+    margin-top: 3.5rem;
+  }
+  h2 {
+    margin-bottom: 1rem;
+    font-size: var(--text-h3);
+    font-weight: 700;
+  }
+  ul {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .grow {
+    flex: 1;
+    min-width: 0;
+  }
+</style>

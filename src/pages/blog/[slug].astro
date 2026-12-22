@@ -14,6 +14,8 @@ import { sanityImage, sanitySrcset } from '@/lib/sanity';
 import { articleTopics } from '@/lib/taxonomy';
 import { href } from '@/lib/url';
 import { site } from '@/data/site';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import { projectsForTopic } from '@/lib/related';
 
 export const getStaticPaths = (async () => {
   // Los artículos con URL externa enlazan fuera: no tienen página propia.
@@ -30,6 +32,10 @@ const { data } = post;
 const { body, headings } = withAnchors(data.body);
 const minutes = readingMinutes(data.body);
 const showToc = headings.length >= 2;
+const related = await projectsForTopic(data.topic);
+// Google corta cerca de los 60 caracteres: la marca solo se agrega si cabe.
+const branded = `${data.title} · ${site.brand}`;
+const pageTitle = branded.length <= 60 ? branded : data.title;
 
 const components = {
   block: { h2: PtHeading, h3: PtHeading },
@@ -69,7 +75,7 @@ const jsonLd = [
 ---
 
 <Base
-  title={`${data.title} · ${site.brand}`}
+  title={pageTitle}
   description={data.description}
   ogType="article"
   {jsonLd}
@@ -149,6 +155,12 @@ const jsonLd = [
           </ul>
         )
       }
+
+      <RelatedLinks
+        id="relacionados-title"
+        title="Llevado a la práctica"
+        links={related.map((p) => ({ title: p.data.title, text: p.data.summary, href: href(`proyectos/${p.id}/`) }))}
+      />
 
       <nav aria-label="Más artículos" class="next" lang="es">
         <a href={href('blog/')} class="row-link">
