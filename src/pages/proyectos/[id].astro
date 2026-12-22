@@ -93,13 +93,11 @@ const jsonLd = [
           )
         }
         {
-          data.repo ? (
+          data.repo && (
             <Button href={data.repo} variant={data.demo ? 'secondary' : 'primary'} external>
               <Icon name="github" size={18} />
               Ver código
             </Button>
-          ) : (
-            <Button disabled>Código privado</Button>
           )
         }
       </div>
