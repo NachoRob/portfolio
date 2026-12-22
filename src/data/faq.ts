@@ -23,7 +23,7 @@ export const faq: FaqItem[] = [
   {
     question: '¿Trabajas con proyectos independientes?',
     answer:
-      'Sí. Trabajo en D2B Inteligencia Digital y también reviso proyectos independientes, como el sitio de Colitas Social Club. Cuéntame qué necesitas y te digo si puedo ayudarte.',
+      'Sí. Trabajo en D2B Inteligencia Digital y también reviso proyectos independientes, como la plataforma de reservas de Ashtanga Yoga Costa y el sitio de Colitas Social Club. Cuéntame qué necesitas y te digo si puedo ayudarte.',
   },
   {
     question: '¿Haces colaboraciones con marcas o charlas?',

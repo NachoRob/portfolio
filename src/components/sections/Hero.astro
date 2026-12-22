@@ -46,7 +46,7 @@ const instagram = socials.find((s) => s.icon === 'instagram')!;
     </div>
   </div>
 
-  <p class="roles mono">{site.roles.join(' · ')}</p>
+  <p class="roles mono">{[...site.roles, site.location].join(' · ')}</p>
   <h1 id="hero-title">Construyo agentes de IA y sistemas en Google Cloud. Y te enseño a hacerlo.</h1>
 
   <p class="bio">

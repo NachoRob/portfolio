@@ -1,6 +1,6 @@
 ---
-title: Agente de SEO programático
-summary: Agente en producción que, desde Google Chat, investiga keywords en Search Console, propone un plan de URLs y redacta cada página con validación automática y aprobación humana.
+title: Agente de IA para SEO programático
+summary: Agente de IA en producción que, desde Google Chat, investiga keywords, planifica páginas y redacta el contenido, con validación automática y aprobación humana.
 category: ai
 year: 2026
 featured: true
